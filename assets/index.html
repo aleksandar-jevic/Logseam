@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Search log events">
+  <title>Logseam</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="26" height="26">Logseam</a>
+    <p id="stats" class="stats"></p>
+    <button id="live" class="live" type="button" aria-pressed="false"><i aria-hidden="true"></i>Live</button>
+  </header>
+
+  <form id="search" class="search" role="search">
+    <div class="line">
+      <div class="query">
+        <div id="painted" class="painted" aria-hidden="true"></div>
+        <input id="query" name="q" type="text" aria-label="Query" aria-describedby="problem" placeholder="Search messages, or try  level = error"
+          autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="2000">
+      </div>
+      <button class="go" type="submit">Search</button>
+    </div>
+    <p id="problem" class="problem" role="alert"></p>
+    <div class="line under">
+      <div id="ranges" class="ranges" role="group" aria-label="Time range"></div>
+      <div id="examples" class="examples" role="group" aria-label="Examples"></div>
+      <details class="help">
+        <summary>Query syntax</summary>
+        <dl>
+          <dt>timeout</dt><dd>The message contains this, in upper or lower case</dd>
+          <dt>"timed out"</dt><dd>The same, with spaces</dd>
+          <dt>status &gt;= 500</dt><dd>Compare with <code>=</code> <code>!=</code> <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></dd>
+          <dt>route ~ product</dt><dd>The field contains this</dd>
+          <dt>has order</dt><dd>The event has this field</dd>
+          <dt>a and not (b or c)</dt><dd>Combine conditions</dd>
+          <dt>… | count by service</dt><dd>Make a table. Also <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code> and <code>p1</code> to <code>p99</code> of a field</dd>
+          <dt>… | limit 10</dt><dd>Only the first rows of the table</dd>
+        </dl>
+      </details>
+    </div>
+  </form>
+
+  <main id="main">
+    <details id="fields" class="fields" open>
+      <summary>Fields</summary>
+      <div id="field-list"></div>
+    </details>
+    <div class="results">
+      <div class="above">
+        <p id="summary" class="summary" role="status"></p>
+        <ul id="legend" class="legend" aria-label="Levels"></ul>
+      </div>
+      <section class="panel" aria-label="Matching events over time">
+        <div id="histogram"></div>
+      </section>
+      <section id="lines-panel" class="panel" aria-labelledby="lines-title" hidden>
+        <h2 id="lines-title"></h2>
+        <div id="lines"></div>
+      </section>
+      <section id="table" class="panel table" aria-label="Table" hidden></section>
+      <section id="events-panel" aria-label="Events">
+        <ol id="events" class="events"></ol>
+        <button id="more" class="more" type="button" hidden>Show more</button>
+      </section>
+      <div id="nothing" class="nothing" hidden>
+        <p>No events match.</p>
+        <p>Try a longer time range, or remove a condition.</p>
+      </div>
+    </div>
+  </main>
+  <div id="tip" class="tip" hidden></div>
+  <noscript><p class="nothing">This page needs JavaScript.</p></noscript>
+</body>
+</html>

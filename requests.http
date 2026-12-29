@@ -1,0 +1,32 @@
+@host = http://localhost:3000
+
+### Health
+GET {{host}}/health
+
+### Add events, one JSON object per line
+POST {{host}}/api/events
+Content-Type: application/x-ndjson
+
+{"level": "info", "service": "shop", "message": "Order 1 placed", "customer": {"country": "NL"}}
+{"level": "error", "service": "bank", "message": "Payment for order 1 timed out", "duration_ms": 3000}
+
+### Search. The newest events come first
+GET {{host}}/api/search?q=level = error and "timed out"&events=5
+
+### Search in a time range, in milliseconds since 1970
+GET {{host}}/api/search?q=service = payments&from=1797235200000&to=1797238800000
+
+### A table, with the largest groups followed over time
+GET {{host}}/api/search?q=has route | p95(duration_ms), count by route | limit 5&events=0
+
+### A mistake is explained, with its place in the query
+GET {{host}}/api/search?q=level = error | cuont by service
+
+### The fields of the matching events and their most frequent values
+GET {{host}}/api/fields?q=service = payments
+
+### New matching events, as they come in
+GET {{host}}/api/live?q=level = error
+
+### Size and time span
+GET {{host}}/api/stats
